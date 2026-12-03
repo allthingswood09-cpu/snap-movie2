@@ -18,6 +18,16 @@ jobs:
       - name: Unpack project
         run: unzip -o -q SnapMovie.zip -d unpacked
 
+      - name: Fix Kotlin versions
+        working-directory: unpacked/SnapMovie
+        run: |
+          cat >> app/build.gradle.kts <<'EOF'
+
+          dependencies {
+              implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))
+          }
+          EOF
+
       - name: Build
         working-directory: unpacked/SnapMovie
         run: |
